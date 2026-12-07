@@ -1,21 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
+import { total, buildings, matches } from '../web/model.mjs';
+test('merge time only on the same lift and omit reversed intervals', () => {
+  const row = (installation, a, b) => ({
+    installation,
+    start: '2024-01-0' + a + 'T00:00',
+    end: '2024-01-0' + b + 'T00:00',
   });
+  assert.deepEqual(
+    total([row(1, 1, 4), row(1, 3, 5), row(2, 1, 4), row(2, 6, 4)]),
+    { days: 7, overlap: 1, invalid: 1 },
+  );
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+test('postal and installation search', () =>
+  assert.ok(
+    matches(
+      buildings([
+        { street: 'A', city: 'B', postal: 'M5V 1A1', installation: '00123' },
+      ])[0],
+      'M5V1A1 00123',
+    ),
+  ));

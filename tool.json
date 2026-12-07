@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "elevatordiary",
+  "title": "Elevator Diary",
+  "description": "Search Ontario residential and long-term care elevator outages by address, postal code or installation number. Compare two buildings and see when each elevator was out.",
+  "category": "places",
+  "tags": [
+    "Ontario",
+    "TSSA",
+    "elevator",
+    "outages",
+    "accessibility",
+    "apartment",
+    "condo",
+    "housing"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/elevatordiary/",
+  "source": "https://github.com/jsdyer/elevatordiary",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Ontario Technical Standards and Safety Authority, owner-reported elevator outage records.",
+    "cadence": "Weekly"
   }
 }

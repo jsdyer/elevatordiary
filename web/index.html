@@ -1,40 +1,22 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA" data-theme="custom"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
+<title>Ontario elevator outages by address | Elevator Diary · CoolCode</title>
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./common.css"><link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/"><img src="./mark.svg" width="34" height="34" alt="">CoolCode.ca</a><nav><a href="#sources">Sources &amp; method</a><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}</nav></header>
+<main id="main"><div class="intro"><div class="kicker">Ontario &nbsp; / &nbsp; Building records</div><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<p id="loading" role="status">Opening the local records…</p><noscript>Enable JavaScript to explore the data or follow the source links below.</noscript>
+<div id="work" hidden><p id="edition" class="note"></p>
+<div class="controls"><label class="wide">Address, town, postal code or elevator number<input type="search" id="q" placeholder="Try Ottawa or M5V" autocomplete="off"></label><label>Outage started<select id="year"></select></label><label>Reported reason<select id="reason"></select></label><button id="clear">Reset</button></div>
+<div class="row gap noprint" id="examples">Try a location</div>
+<div class="results"><aside class="panel"><h2 id="matches" aria-live="polite"></h2><p class="sub">Select an address to see its reports. Pin one to compare with another search.</p><div id="list" class="list"></div><button id="more">Show more</button></aside><div><div id="pinbar" class="row noprint"></div><div id="cards" class="duo gap"></div></div></div>
+<div class="actions"><button id="share">Copy view link</button><button id="print">Print</button><span id="shared" role="status"></span></div></div>
+<!-- common-use-links -->
+<section id="sources"><h2>Sources and method</h2><p>Ontario’s <a href="https://ea.tssa.org/view-elevator-outage-records">TSSA outage register</a> covers residential buildings and long-term care homes. Under the <a href="https://www.tssa.org/elevator-availability-faqs-elevator-users">reporting rules</a>, owners report outages lasting at least 48 hours within 30 days after return to service. The source can include shorter records. TSSA does not independently verify every report. Missing records cannot establish reliability or current availability.</p>
+<p>Addresses group by street, municipality and postal code as recorded. Spelling changes can split a building. Searching an elevator number selects its building. Year and reason filter both comparison panels. A timeline bar covers one report. The total counts overlapping time once per installation using the published local clock times, rounded after summing. Two elevators out for a day contribute two elevator-days even if another elevator worked. Daylight saving changes can affect the estimate. Source day counts are shown separately. Conflicting intervals remain visible and are excluded from durations.</p>
+<p id="audit"></p><p><a href="./data/outages.json">Processed records</a> · <a href="https://ea.tssa.org/export?page&amp;_format=csv">Latest TSSA CSV</a> · <a href="https://github.com/jsdyer/elevatordiary/commits/main/web/data/outages.json">Saved editions</a>. A copied link includes the selected public addresses and filters. It opens the latest edition.</p><p>CoolCode counts aggregate visits. Searches and calculations run in this browser. Following a source link opens that publisher’s site.</p>
+<nav class="row gap" aria-label="Related tools"><a href="/inspectiontrail/">Inspection Trail</a><a href="/carehomeatlas/">Care Home Atlas</a><a href="/buildingreport/">Building Report</a></nav></section></main>
+<footer>By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a><a href="{{SOURCE_URL}}/tree/main/web/data">Download data</a></footer></body></html>
